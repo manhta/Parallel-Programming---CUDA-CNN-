@@ -1,4 +1,4 @@
-# CNN Từ Đầu Bằng CUDA Thuần (`CNN_Scratch_CUDA_Pure`)
+# Nhóm 8: Song song hoá mô hình CNN trong bài toán phân loại bộ dữ liệu MNIST
 
 Dự án xây dựng hoàn chỉnh một mạng **Convolutional Neural Network (CNN)** từ bằng C++ và **CUDA Runtime**. Toàn bộ cơ chế quản lý bộ nhớ VRAM, lan truyền tiến (Forward), lan truyền ngược (Backward), cập nhật trọng số (SGD) và đo lường hiệu năng GPU đều được thiết kế và tối ưu trực tiếp trên nhân CUDA.
 
