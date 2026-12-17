@@ -4,14 +4,10 @@ Dự án xây dựng hoàn chỉnh một mạng **Convolutional Neural Network (
 
 ---
 
-## 1. Mục Đích & Kết Quả Đạt Được
+## 1. Tổng quan dự án
+Dự án xây dựng một mạng nơ-ron tích chập (Convolutional Neural Network) bằng ngôn ngữ C++17 và CUDA, không sử dụng thư viện học sâu hay đại số tuyến tính GPU nào được cung cấp sẵn. Toàn bộ hệ thống được thiết kế theo kiến trúc mô-đun, bao gồm lớp Tensor quản lý bộ nhớ VRAM theo định dạng NCHW, bộ nạp dữ liệu nhị phân MNISTLoader/DataLoader, cùng đầy đủ các tầng tính toán lan truyền tiến và lan truyền ngược trên GPU. Khi huấn luyện và kiểm thử thực tế trên toàn bộ bộ dữ liệu MNIST (60,000 ảnh huấn luyện và 10,000 ảnh kiểm thử) qua 5 epochs, mô hình đạt độ chính xác 98.74% trên tập kiểm thử, đồng thời đạt mức tăng tốc tính toán thuần 15.70x và toàn pipeline 11.23x so với thực thi tuần tự trên CPU (tỉ lệ song song hóa đạt 97.30% theo phân tích Định luật Amdahl).
 
-### Mục đích xây dựng
-- Áp dụng các kỹ thuật tối ưu lập trình song song được học trên CUDA
-- Đo đạc định lượng thời gian thực thi, đối chiếu khi mô hình chạy trên CPU tuần tự để phân tích giới hạn tăng tốc theo **Amdahl's Law** và **Amdahl Effect**.
----
-
-## 2. Cấu Trúc & Cách Quản Lý Thư Mục
+## 2. Cấu trúc và quản lý thư mục
 
 Dự án được tổ chức theo mô hình C++/CUDA chuẩn, tách biệt rõ ràng giữa giao diện (`.cuh`), cài đặt kernel (`.cu`), dữ liệu đầu vào (`data/`), mã nguồn biên dịch (`build/`) và kết quả thực nghiệm (`results/`):
 
